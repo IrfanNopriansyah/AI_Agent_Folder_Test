@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Split Bill Calculator — Irfan Nopriansyah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg:#fafafa; --card:#fff; --ink:#111; --muted:#555;
+    --accent:#2563eb; --accent-hover:#1d4ed8; --border:#e5e7eb;
+    --danger:#dc2626; --radius:12px; --shadow:0 1px 3px rgba(0,0,0,.08);
+    --maxw:640px; --fs-base:1rem; --fs-lg:1.125rem;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --ink:#f1f5f9; --muted:#94a3b8;
+      --accent:#3b82f6; --accent-hover:#60a5fa; --border:#334155; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem}
+  h1{font-size:1.5rem;margin:0 0 .5rem}
+  p.lead{color:var(--muted);margin:0 0 1.5rem}
+  .card{width:100%;max-width:var(--maxw);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem}
+  .row{display:grid;gap:.75rem;margin-bottom:1rem}
+  @media (min-width:480px){ .row-2{grid-template-columns:1fr 1fr} }
+  label{font-size:.875rem;font-weight:500}
+  input[type=number]{width:100%;padding:.6rem .75rem;font-size:var(--fs-base);border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);outline:none}
+  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .btn{width:100%;padding:.75rem;font-size:var(--fs-lg);font-weight:600;color:#fff;background:var(--accent);border:none;border-radius:8px;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--accent-hover)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .result{margin-top:1.25rem;padding:1rem;background:var(--bg);border:1px solid var(--border);border-radius:8px}
+  .result h2{margin:0 0 .75rem;font-size:1rem}
+  .grid{display:grid;gap:.5rem}
+  @media (min-width:480px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  .item{display:flex;flex-direction:column;gap:.25rem}
+  .item .label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .item .value{font-size:1.125rem;font-weight:600}
+  .warning{margin-top:.75rem;padding:.75rem;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;color:#92400e;font-size:.875rem;display:none}
+  .warning.visible{display:block}
+  .person-inputs{display:grid;gap:.5rem}
+  @media (min-width:480px){ .person-inputs{grid-template-columns:repeat(2,1fr)} }
+  .person{display:flex;gap:.5rem}
+  .person input{flex:1}
+  .person .del{flex:0 0 36px}
+  footer{margin-top:1.5rem;font-size:.75rem;color:var(--muted);text-align:center}footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<h1>Split Bill Calculator</h1>
+<p class="lead">Masukkan total bill, tambahan pajak & service, dan jumlah orang. Tambahkan biaya individual jika dibayar tidak sama.</p>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label for="total">Total bill (Rp)</label>
+      <input type="number" id="total" min="0" step="1000" placeholder="0" required>
+    </div>
+    <div>
+      <label for="people">Jumlah orang</label>
+      <input type="number" id="people" min="1" max="50" value="2" required>
+    </div>
+  </div>
+  <div class="row row-2">
+    <div>
+      <label for="tax">Pajak (%)</label>
+      <input type="number" id="tax" min="0" max="100" step="0.1" value="10" placeholder="10">
+    </div>
+    <div>
+      <label for="service">Service charge (%)</label>
+      <input type="number" id="service" min="0" max="100" step="0.1" value="5" placeholder="5">
+    </div>
+  </div>
+
+  <div class="row" id="perPersonSection" style="display:none">
+    <div>
+      <label>Biaya masing-masing (opsional)</label>
+      <div class="person-inputs" id="personInputs"></div>
+    </div>
+  </div>
+
+  <button class="btn" id="calcBtn">Hitung</button>
+
+  <div class="result" id="result" style="display:none">
+    <h2>Hasil</h2>
+    <div class="grid">
+      <div class="item"><span class="label">Total + pajak & service</span><span class="value" id="outTotal"></span></div>
+      <div class="item"><span class="label">Rata-rata per orang</span><span class="value" id="outAvg"></span></div>
+      <div class="item"><span class="label">Total individu</span><span class="value" id="outSumInd"></span></div>
+      <div class="item"><span class="label">Sisa / selisih</span><span class="value" id="outDiff"></span></div>
+    </div>
+    <div class="warning" id="warn"></div>
+  </div>
+</div>
+
+<footer><a href="../../">← Kembali ke portofolio</a> · Split Bill Calculator</footer>
+
+<script>
+const fmt = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',minimumFractionDigits:0}).format(n);
+const el = id=>document.getElementById(id);
+const total=el('total'), people=el('people'), tax=el('tax'), service=el('service'), perPerson=el('perPersonSection'), inputs=el('personInputs'), btn=el('calcBtn'), result=el('result'), warn=el('warn');
+
+function syncInputs(){
+  const n = parseInt(people.value)||0;
+  perPerson.style.display = n>1 ? 'block':'none';
+  inputs.innerHTML='';
+  for(let i=1;i<=n;i++){
+    const row=document.createElement('div');row.className='person';
+    const lbl=document.createElement('span');lbl.textContent=`Orang ${i}:`;lbl.style.minWidth='90px';lbl.style.alignSelf='center';lbl.style.color='var(--muted)';lbl.style.fontSize='.875rem';
+    const inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='1000';inp.placeholder='0';inp.dataset.idx=i;
+    const del=document.createElement('button');del.type='button';del.className='del';del.textContent='✕';del.title='Hapus';del.style.padding='0 .5rem';del.style.background='transparent';del.style.border='1px solid var(--border)';del.style.borderRadius='6px';del.style.cursor='pointer';del.onclick=()=>{inp.value='';inp.dispatchEvent(new Event('input'))};
+    row.append(lbl,inp,del);
+    inputs.append(row);
+  }
+}
+people.addEventListener('input',syncInputs);
+syncInputs();
+
+btn.addEventListener('click',()=>{
+  const T=parseFloat(total.value)||0;
+  const n=parseInt(people.value)||1;
+  const tx=parseFloat(tax.value)||0;
+  const sv=parseFloat(service.value)||0;
+  const grand = T * (1 + tx/100 + sv/100);
+  const avg = grand / n;
+  let sumInd=0;
+  inputs.querySelectorAll('input').forEach(i=>{sumInd+=parseFloat(i.value)||0});
+  const diff = grand - sumInd;
+  el('outTotal').textContent=fmt(grand);
+  el('outAvg').textContent=fmt(avg);
+  el('outSumInd').textContent=fmt(sumInd);
+  el('outDiff').textContent=fmt(diff);
+  result.style.display='block';
+  if(Math.abs(diff) > 0.5){
+    warn.textContent=`⚠️ Total individu (${fmt(sumInd)}) tidak sama dengan total bill (${fmt(grand)}). Selisih ${fmt(diff)}.`;
+    warn.classList.add('visible');
+  }else{
+    warn.classList.remove('visible');
+  }
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>

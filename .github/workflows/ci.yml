@@ -18,11 +18,20 @@ jobs:
         run: |
           test -s index.html
           test -f .nojekyll
+          test -s apps/split-bill/index.html
           test -s .github/workflows/pages.yml
+          python3 scripts/generate_tasks.py
           python3 - <<'PY'
+          import json
           from pathlib import Path
           html = Path('index.html').read_text(encoding='utf-8')
-          for marker in ('<title>', 'id="total"', 'id="people"', 'id="calcBtn"', 'id="result"'):
+          for marker in ('<title>', 'id="work"', 'id="tasks"', 'id="task-list"'):
               assert marker in html, f'missing {marker}'
-          print('Static site validation passed')
+          data = json.loads(Path('data/tasks.json').read_text(encoding='utf-8'))
+          assert 'tasks' in data and 'summary' in data
+          assert data['summary']['total'] == len(data['tasks'])
+          split_bill = Path('apps/split-bill/index.html').read_text(encoding='utf-8')
+          for marker in ('id="total"', 'id="people"', 'id="calcBtn"', 'id="result"'):
+              assert marker in split_bill, f'missing {marker}'
+          print('Static site and task index validation passed')
           PY

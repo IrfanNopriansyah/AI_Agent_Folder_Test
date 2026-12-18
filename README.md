@@ -1,27 +1,38 @@
-# Split Bill Calculator
+# Irfan Nopriansyah — Portfolio & Workspace
 
-Kalkulator split bill statis berbahasa Indonesia dengan dukungan pajak, service charge, biaya individual, validasi, dan tampilan responsif.
+Landing page statis untuk GitHub Pages yang berfungsi sebagai portofolio, daftar karya, dan papan tugas otomatis.
 
 ## Fitur
-- Menghitung total akhir setelah pajak dan service charge.
-- Menampilkan rata-rata tagihan per orang.
-- Mendukung input biaya masing-masing orang untuk pembagian tidak sama.
-- Menampilkan selisih antara total bill dan total biaya individual.
-- Tanpa dependency runtime; dapat langsung dipublikasikan dengan GitHub Pages.
+- Hero dan profil singkat Irfan Nopriansyah.
+- Daftar karya; Split Bill Calculator tetap tersedia sebagai proyek terpisah.
+- Papan tugas yang dibangun otomatis dari file Markdown di `tasks/active/` dan `tasks/done/`.
+- Filter status Aktif/Selesai, tampilan responsif, navigasi keyboard, dan dark theme.
+- Tanpa dependency runtime; seluruh aplikasi berada dalam repository.
+
+## Struktur penting
+- `index.html` — landing page portofolio.
+- `apps/split-bill/index.html` — aplikasi Split Bill Calculator.
+- `scripts/generate_tasks.py` — membuat `data/tasks.json` dari folder `tasks/`.
+- `tasks/` — sumber data board tugas.
+- `.github/workflows/pages.yml` — deploy otomatis ke GitHub Pages.
 
 ## Menjalankan secara lokal
 
 ```bash
+python3 scripts/generate_tasks.py
 python3 -m http.server 8000
 ```
 
 Buka `http://localhost:8000` di browser.
 
-## GitHub Pages
-Workflow `.github/workflows/pages.yml` mem-deploy isi repository dari branch `main` ke GitHub Pages setiap kali ada push.
-
 ## Verifikasi
 
 ```bash
-python3 -m compileall -q .
+python3 -m py_compile scripts/generate_tasks.py
+python3 scripts/generate_tasks.py
 ```
+
+## GitHub Pages
+Workflow Pages mem-generate board tugas lalu mem-deploy isi repository dari branch `main` setiap kali ada push.
+
+URL publik: `https://irfannopriansyah.github.io/AI_Agent_Folder_Test/`

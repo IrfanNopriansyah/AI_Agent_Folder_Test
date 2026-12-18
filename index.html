@@ -2,142 +2,123 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Split Bill Calculator</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portofolio dan papan tugas Irfan Nopriansyah.">
+<meta name="theme-color" content="#08090a">
+<title>Irfan Nopriansyah — Portfolio & Workspace</title>
 <style>
   :root {
-    --bg:#fafafa; --card:#fff; --ink:#111; --muted:#555;
-    --accent:#2563eb; --accent-hover:#1d4ed8; --border:#e5e7eb;
-    --danger:#dc2626; --radius:12px; --shadow:0 1px 3px rgba(0,0,0,.08);
-    --maxw:640px; --fs-base:1rem; --fs-lg:1.125rem;
-  }
-  @media (prefers-color-scheme:dark) {
-    :root { --bg:#0f172a; --card:#1e293b; --ink:#f1f5f9; --muted:#94a3b8;
-      --accent:#3b82f6; --accent-hover:#60a5fa; --border:#334155; }
+    --bg:#08090a; --panel:#0f1011; --surface:rgba(255,255,255,.035);
+    --surface-hi:rgba(255,255,255,.055); --text:#f7f8f8; --body:#d0d6e0;
+    --muted:#8a8f98; --faint:#62666d; --accent:#7170ff; --accent-strong:#5e6ad2;
+    --green:#10b981; --amber:#f5b942; --border:rgba(255,255,255,.08);
+    --subtle:rgba(255,255,255,.05); --radius:12px; --max:1180px;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem}
-  h1{font-size:1.5rem;margin:0 0 .5rem}
-  p.lead{color:var(--muted);margin:0 0 1.5rem}
-  .card{width:100%;max-width:var(--maxw);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem}
-  .row{display:grid;gap:.75rem;margin-bottom:1rem}
-  @media (min-width:480px){ .row-2{grid-template-columns:1fr 1fr} }
-  label{font-size:.875rem;font-weight:500}
-  input[type=number]{width:100%;padding:.6rem .75rem;font-size:var(--fs-base);border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);outline:none}
-  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-  .btn{width:100%;padding:.75rem;font-size:var(--fs-lg);font-weight:600;color:#fff;background:var(--accent);border:none;border-radius:8px;cursor:pointer;transition:background .15s}
-  .btn:hover{background:var(--accent-hover)}
-  .btn:disabled{opacity:.6;cursor:not-allowed}
-  .result{margin-top:1.25rem;padding:1rem;background:var(--bg);border:1px solid var(--border);border-radius:8px}
-  .result h2{margin:0 0 .75rem;font-size:1rem}
-  .grid{display:grid;gap:.5rem}
-  @media (min-width:480px){ .grid{grid-template-columns:repeat(2,1fr)} }
-  .item{display:flex;flex-direction:column;gap:.25rem}
-  .item .label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-  .item .value{font-size:1.125rem;font-weight:600}
-  .warning{margin-top:.75rem;padding:.75rem;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;color:#92400e;font-size:.875rem;display:none}
-  .warning.visible{display:block}
-  .person-inputs{display:grid;gap:.5rem}
-  @media (min-width:480px){ .person-inputs{grid-template-columns:repeat(2,1fr)} }
-  .person{display:flex;gap:.5rem}
-  .person input{flex:1}
-  .person .del{flex:0 0 36px}
-  footer{margin-top:1.5rem;font-size:.75rem;color:var(--muted);text-align:center}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter Variable",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-feature-settings:"cv01","ss03";line-height:1.5;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:8px}
+  .shell{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(8,9,10,.82);border-bottom:1px solid var(--subtle);backdrop-filter:blur(18px)}
+  .nav-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:590;letter-spacing:-.02em}.mark{width:28px;height:28px;border-radius:8px;background:var(--accent-strong);display:grid;place-items:center;font-size:12px;font-weight:700;box-shadow:0 0 28px rgba(113,112,255,.2)}
+  .links{display:flex;align-items:center;gap:6px}.links a{font-size:13px;color:var(--muted);padding:8px 10px;border-radius:7px}.links a:hover{color:var(--text);background:var(--surface)}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);padding:8px 12px;border-radius:999px;font-size:12px;color:var(--body)}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(16,185,129,.65)}
+  main{padding-bottom:88px}
+  .hero{min-height:650px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);align-items:center;gap:70px;padding:92px 0 80px}
+  .eyebrow{font-family:"SFMono-Regular",Consolas,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:22px}
+  h1{font-size:clamp(52px,7.8vw,104px);line-height:.96;letter-spacing:-.055em;font-weight:510;margin:0;max-width:900px}.gradient{color:#a8a6ff}
+  .hero-copy{margin:28px 0 0;color:var(--muted);font-size:18px;line-height:1.65;max-width:650px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:7px;border:1px solid var(--border);font-size:14px;font-weight:510;cursor:pointer}.btn.primary{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}.btn.primary:hover{background:#7076e7}.btn:hover{background:var(--surface-hi)}
+  .profile-card{border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:24px;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+  .avatar{width:66px;height:66px;border-radius:18px;background:linear-gradient(145deg,#22242a,#121315);border:1px solid var(--border);display:grid;place-items:center;font-size:22px;font-weight:590;margin-bottom:24px}
+  .profile-card h2{font-size:18px;letter-spacing:-.02em;margin:0}.role{color:var(--muted);font-size:14px;margin:5px 0 25px}.rule{height:1px;background:var(--subtle);margin:20px 0}
+  .facts{display:grid;gap:12px}.fact{display:flex;justify-content:space-between;gap:18px;font-size:13px}.fact span:first-child{color:var(--faint)}.fact span:last-child{color:var(--body);text-align:right}
+  section{padding:82px 0;border-top:1px solid var(--subtle)}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:38px}.section-no{font-family:"SFMono-Regular",Consolas,monospace;color:var(--accent);font-size:12px;margin-bottom:10px}.section-head h2{font-size:clamp(32px,4vw,50px);line-height:1.05;letter-spacing:-.04em;font-weight:510;margin:0}.section-head p{color:var(--muted);font-size:15px;margin:0;max-width:520px}
+  .projects{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.project{min-height:300px;border:1px solid var(--border);border-radius:var(--radius);padding:26px;background:var(--surface);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,background .2s}.project:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.16);background:var(--surface-hi)}.project.featured{background:linear-gradient(145deg,rgba(113,112,255,.12),rgba(255,255,255,.025))}.project-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.project-index{font-family:"SFMono-Regular",Consolas,monospace;font-size:12px;color:var(--faint)}.project-tag{font-size:11px;color:var(--muted);border:1px solid var(--border);padding:5px 8px;border-radius:999px}.project h3{font-size:28px;letter-spacing:-.035em;margin:52px 0 10px;font-weight:510}.project p{color:var(--muted);font-size:14px;margin:0;max-width:520px}.project-link{margin-top:auto;padding-top:30px;color:#b0afff;font-size:13px;display:inline-flex;align-items:center;gap:8px}
+  .task-toolbar{display:flex;gap:8px;margin-bottom:18px}.filter{border:1px solid var(--border);background:transparent;color:var(--muted);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:12px}.filter[aria-pressed="true"]{color:var(--text);background:var(--surface-hi)}
+  .task-list{display:grid;gap:10px}.task{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:18px 20px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}.task-title{font-size:15px;font-weight:510}.task-objective{color:var(--muted);font-size:13px;margin-top:5px}.task-meta{display:flex;align-items:center;gap:12px}.badge{font-size:11px;border-radius:999px;padding:5px 9px;border:1px solid var(--border);color:var(--body)}.badge.active{color:#8ee7c1;border-color:rgba(16,185,129,.25);background:rgba(16,185,129,.08)}.badge.done{color:#b6b9c1}.progress{font-family:"SFMono-Regular",Consolas,monospace;color:var(--faint);font-size:11px}.empty{padding:34px;text-align:center;border:1px dashed var(--border);border-radius:10px;color:var(--muted)}
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}.about h2{font-size:42px;line-height:1.05;letter-spacing:-.04em;font-weight:510;margin:0}.about-copy{color:var(--body);font-size:17px;line-height:1.8}.about-copy p:first-child{margin-top:0}.about-copy p:last-child{margin-bottom:0}.note{border-left:1px solid var(--accent);padding-left:18px;color:var(--muted);margin-top:28px}
+  footer{border-top:1px solid var(--subtle);padding:28px 0;color:var(--faint);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px}
+  @media(max-width:820px){.hero{grid-template-columns:1fr;min-height:auto;padding:70px 0}.profile-card{max-width:520px}.section-head,.about{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.project{min-height:250px}.project h3{margin-top:35px}}
+  @media(max-width:560px){.shell{width:min(calc(100% - 28px),var(--max))}.nav-inner{height:58px}.links a{display:none}.links .status-pill{display:inline-flex}.hero{padding-top:54px}.hero-copy{font-size:16px}.task{grid-template-columns:1fr;gap:12px}.task-meta{justify-content:space-between}.section-head h2,.about h2{font-size:34px}.footer-inner{flex-direction:column}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project,.btn{transition:none}.project:hover{transform:none}}
 </style>
 </head>
 <body>
-<h1>Split Bill Calculator</h1>
-<p class="lead">Masukkan total bill, tambahan pajak & service, dan jumlah orang. Tambahkan biaya individual jika dibayar tidak sama.</p>
-
-<div class="card">
-  <div class="row">
-    <div>
-      <label for="total">Total bill (Rp)</label>
-      <input type="number" id="total" min="0" step="1000" placeholder="0" required>
-    </div>
-    <div>
-      <label for="people">Jumlah orang</label>
-      <input type="number" id="people" min="1" max="50" value="2" required>
+<a class="skip" href="#main">Lewati ke konten</a>
+<nav class="nav" aria-label="Navigasi utama">
+  <div class="shell nav-inner">
+    <a class="brand" href="#top" aria-label="Ke beranda"><span class="mark">IN</span><span>Irfan Nopriansyah</span></a>
+    <div class="links">
+      <a href="#work">Karya</a><a href="#tasks">Tugas</a><a href="#about">Tentang</a>
+      <span class="status-pill"><span class="dot"></span>Open for collaboration</span>
     </div>
   </div>
-  <div class="row row-2">
+</nav>
+<main id="main">
+  <header class="shell hero" id="top">
     <div>
-      <label for="tax">Pajak (%)</label>
-      <input type="number" id="tax" min="0" max="100" step="0.1" value="10" placeholder="10">
+      <div class="eyebrow">Portfolio / Workspace</div>
+      <h1>Membangun hal yang <span class="gradient">bergerak & berguna.</span></h1>
+      <p class="hero-copy">Ruang kerja digital Irfan untuk merancang produk web, merapikan proses, dan mengubah ide menjadi karya yang dapat dipakai.</p>
+      <div class="actions"><a class="btn primary" href="#work">Lihat karya</a><a class="btn" href="#tasks">Papan tugas</a></div>
     </div>
-    <div>
-      <label for="service">Service charge (%)</label>
-      <input type="number" id="service" min="0" max="100" step="0.1" value="5" placeholder="5">
+    <aside class="profile-card" aria-label="Profil singkat">
+      <div class="avatar">IN</div><h2>Irfan Nopriansyah</h2><p class="role">Developer & maker of practical web experiences</p>
+      <div class="rule"></div>
+      <div class="facts"><div class="fact"><span>Fokus</span><span>Web apps · Automation</span></div><div class="fact"><span>Stack</span><span>HTML · CSS · JavaScript</span></div><div class="fact"><span>Berbasis</span><span>Indonesia</span></div><div class="fact"><span>Status</span><span>Terbuka untuk proyek</span></div></div>
+    </aside>
+  </header>
+
+  <section id="work">
+    <div class="shell">
+      <div class="section-head"><div><div class="section-no">01 / Selected work</div><h2>Karya pilihan</h2></div><p>Produk dan utilitas yang dibangun langsung—ringan, mudah digunakan, dan siap dipublikasikan.</p></div>
+      <div class="projects">
+        <a class="project featured" href="apps/split-bill/">
+          <div class="project-top"><span class="project-index">PROJECT / 001</span><span class="project-tag">Web utility</span></div>
+          <h3>Split Bill Calculator</h3><p>Kalkulator pembagian biaya yang mendukung pajak, service charge, biaya individual, dan pemeriksaan selisih pembayaran.</p><span class="project-link">Buka aplikasi <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="project" href="#tasks">
+          <div class="project-top"><span class="project-index">PROJECT / 002</span><span class="project-tag">Coming soon</span></div>
+          <h3>Project berikutnya</h3><p>Ruang untuk karya berikutnya. Detail proyek dan progres akan tampil di sini.</p><span class="project-link">Lihat board tugas <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="row" id="perPersonSection" style="display:none">
-    <div>
-      <label>Biaya masing-masing (opsional)</label>
-      <div class="person-inputs" id="personInputs"></div>
+  <section id="tasks">
+    <div class="shell">
+      <div class="section-head"><div><div class="section-no">02 / Task board</div><h2>Yang sedang dikerjakan</h2></div><p>Board ini dibuat otomatis dari file tugas di repository, sehingga progres tetap sinkron dengan pekerjaan nyata.</p></div>
+      <div class="task-toolbar" role="group" aria-label="Filter status tugas"><button class="filter" data-filter="all" aria-pressed="true">Semua</button><button class="filter" data-filter="Aktif" aria-pressed="false">Aktif</button><button class="filter" data-filter="Selesai" aria-pressed="false">Selesai</button></div>
+      <div class="task-list" id="task-list" aria-live="polite"><div class="empty">Memuat board tugas…</div></div>
     </div>
-  </div>
+  </section>
 
-  <button class="btn" id="calcBtn">Hitung</button>
-
-  <div class="result" id="result" style="display:none">
-    <h2>Hasil</h2>
-    <div class="grid">
-      <div class="item"><span class="label">Total + pajak & service</span><span class="value" id="outTotal"></span></div>
-      <div class="item"><span class="label">Rata-rata per orang</span><span class="value" id="outAvg"></span></div>
-      <div class="item"><span class="label">Total individu</span><span class="value" id="outSumInd"></span></div>
-      <div class="item"><span class="label">Sisa / selisih</span><span class="value" id="outDiff"></span></div>
+  <section id="about">
+    <div class="shell about">
+      <div><div class="section-no">03 / About</div><h2>Ideas into working software.</h2></div>
+      <div class="about-copy"><p>Sayacco喜欢 memecah masalah yang kabur menjadi produk digital yang ringkas. Fokusnya pada pengalaman statis yang cepat, aksesibel, dan mudah dirawat.</p><p>Portfolio ini juga menjadi tempat transparansi: apa yang sudah selesai, apa yang sedang berjalan, dan langkah berikutnya.</p><div class="note">Kolaborasi, eksperimen, dan proses yang lebih rapi—all welcome.</div></div>
     </div>
-    <div class="warning" id="warn"></div>
-  </div>
-</div>
-
-<footer>Dibangun dengan ❤️ untuk GitHub Pages</footer>
-
+  </section>
+</main>
+<footer><div class="shell footer-inner"><span>© <span id="year"></span> Irfan Nopriansyah</span><span>Dibangun sebagai halaman statis untuk GitHub Pages.</span></div></footer>
 <script>
-const fmt = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',minimumFractionDigits:0}).format(n);
-const el = id=>document.getElementById(id);
-const total=el('total'), people=el('people'), tax=el('tax'), service=el('service'), perPerson=el('perPersonSection'), inputs=el('personInputs'), btn=el('calcBtn'), result=el('result'), warn=el('warn');
-
-function syncInputs(){
-  const n = parseInt(people.value)||0;
-  perPerson.style.display = n>1 ? 'block':'none';
-  inputs.innerHTML='';
-  for(let i=1;i<=n;i++){
-    const row=document.createElement('div');row.className='person';
-    const lbl=document.createElement('span');lbl.textContent=`Orang ${i}:`;lbl.style.minWidth='90px';lbl.style.alignSelf='center';lbl.style.color='var(--muted)';lbl.style.fontSize='.875rem';
-    const inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='1000';inp.placeholder='0';inp.dataset.idx=i;
-    const del=document.createElement('button');del.type='button';del.className='del';del.textContent='✕';del.title='Hapus';del.style.padding='0 .5rem';del.style.background='transparent';del.style.border='1px solid var(--border)';del.style.borderRadius='6px';del.style.cursor='pointer';del.onclick=()=>{inp.value='';inp.dispatchEvent(new Event('input'))};
-    row.append(lbl,inp,del);
-    inputs.append(row);
-  }
+const list = document.getElementById('task-list');
+let allTasks = [];
+const esc = value => String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+function render(filter='all'){
+  const tasks = filter === 'all' ? allTasks : allTasks.filter(t => t.status === filter);
+  if(!tasks.length){list.innerHTML='<div class="empty">Belum ada tugas pada status ini.</div>';return;}
+  list.innerHTML = tasks.map(t => `<article class="task"><div><div class="task-title">${esc(t.title)}</div><div class="task-objective">${esc(t.objective || 'Tanpa deskripsi tambahan.')}</div></div><div class="task-meta"><span class="badge ${t.status==='Aktif'?'active':'done'}">${esc(t.status)}</span><span class="progress">${Number(t.progress)||0}/${Number(t.checks)||0} check</span></div></article>`).join('');
 }
-people.addEventListener('input',syncInputs);
-syncInputs();
-
-btn.addEventListener('click',()=>{
-  const T=parseFloat(total.value)||0;
-  const n=parseInt(people.value)||1;
-  const tx=parseFloat(tax.value)||0;
-  const sv=parseFloat(service.value)||0;
-  const grand = T * (1 + tx/100 + sv/100);
-  const avg = grand / n;
-  let sumInd=0;
-  inputs.querySelectorAll('input').forEach(i=>{sumInd+=parseFloat(i.value)||0});
-  const diff = grand - sumInd;
-  el('outTotal').textContent=fmt(grand);
-  el('outAvg').textContent=fmt(avg);
-  el('outSumInd').textContent=fmt(sumInd);
-  el('outDiff').textContent=fmt(diff);
-  result.style.display='block';
-  if(Math.abs(diff) > 0.5){
-    warn.textContent=`⚠️ Total individu (${fmt(sumInd)}) tidak sama dengan total bill (${fmt(grand)}). Selisih ${fmt(diff)}.`;
-    warn.classList.add('visible');
-  }else{
-    warn.classList.remove('visible');
-  }
-  result.scrollIntoView({behavior:'smooth',block:'nearest'});
-});
+fetch('data/tasks.json').then(r=>{if(!r.ok) throw new Error('Data tugas tidak tersedia');return r.json()}).then(data=>{allTasks=data.tasks||[];render()}).catch(()=>{list.innerHTML='<div class="empty">Board tugas belum dapat dimuat. Data dapat ditemukan di folder <code>tasks/</code>.</div>'});
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');render(button.dataset.filter)}));
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
