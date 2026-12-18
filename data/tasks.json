@@ -1,6 +1,14 @@
 {
   "tasks": [
     {
+      "title": "Tugas: Solar System 3D Interaktif",
+      "objective": "Membangun visualisasi tata surya 3D realistis di browser, mencakup Matahari, 8 planet, dan Pluto. Setiap objek dapat diklik untuk menampilkan panel informasi lengkap (radius, jarak, periode orbit, komposisi, satelit, fakta menarik). Aplikasi statis, tanpa backend, cocok untuk GitHub Pages.",
+      "status": "Aktif",
+      "progress": 6,
+      "checks": 8,
+      "file": "tasks/active/2026-12-18-solar-system-3d.md"
+    },
+    {
       "title": "Tugas: Portofolio dan Papan Tugas GitHub Pages",
       "objective": "Mengubah landing page GitHub Pages dari kalkulator Split Bill menjadi website portofolio yang menampilkan karya dan board tugas dari repository.",
       "status": "Selesai",
@@ -18,8 +26,8 @@
     }
   ],
   "summary": {
-    "active": 0,
+    "active": 1,
     "done": 2,
-    "total": 2
+    "total": 3
   }
 }

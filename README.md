@@ -7,11 +7,12 @@ Landing page statis untuk GitHub Pages yang berfungsi sebagai portofolio, daftar
 - Daftar karya; Split Bill Calculator tetap tersedia sebagai proyek terpisah.
 - Papan tugas yang dibangun otomatis dari file Markdown di `tasks/active/` dan `tasks/done/`.
 - Filter status Aktif/Selesai, tampilan responsif, navigasi keyboard, dan dark theme.
-- Tanpa dependency runtime; seluruh aplikasi berada dalam repository.
+- Tanpa backend; aplikasi merupakan halaman statis di dalam repository.
 
 ## Struktur penting
 - `index.html` — landing page portofolio.
 - `apps/split-bill/index.html` — aplikasi Split Bill Calculator.
+- `apps/solar-system/index.html` — observatory Tata Surya 3D interaktif (termasuk Pluto).
 - `scripts/generate_tasks.py` — membuat `data/tasks.json` dari folder `tasks/`.
 - `tasks/` — sumber data board tugas.
 - `.github/workflows/pages.yml` — deploy otomatis ke GitHub Pages.
