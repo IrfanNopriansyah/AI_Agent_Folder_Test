@@ -1,39 +1,27 @@
-# Fondasi AI Agent
+# Split Bill Calculator
 
-Repository ini menyediakan struktur kerja awal untuk menjalankan dan mengelola tugas AI Agent di VPS. Isinya berupa folder kerja dan panduan; belum termasuk runtime atau integrasi ke model AI tertentu.
+Kalkulator split bill statis berbahasa Indonesia dengan dukungan pajak, service charge, biaya individual, validasi, dan tampilan responsif.
 
-## Struktur
+## Fitur
+- Menghitung total akhir setelah pajak dan service charge.
+- Menampilkan rata-rata tagihan per orang.
+- Mendukung input biaya masing-masing orang untuk pembagian tidak sama.
+- Menampilkan selisih antara total bill dan total biaya individual.
+- Tanpa dependency runtime; dapat langsung dipublikasikan dengan GitHub Pages.
 
-```text
-agents/                 Konfigurasi dan catatan per agent
-config/                 Konfigurasi non-rahasia
-knowledge/
-  procedures/           Prosedur kerja yang dapat dipakai ulang
-  references/           Referensi dan dokumentasi
-logs/                   Log lokal (tidak disimpan ke Git)
-memory/                 Catatan kerja/persistensi agent
-tasks/
-  inbox/                Tugas baru yang belum dikerjakan
-  active/               Tugas yang sedang dikerjakan
-  done/                 Tugas yang sudah selesai
-  templates/            Template tugas
-AGENTS.md               Instruksi kerja untuk AI Agent
-```
-
-## Mulai di VPS
-
-Pastikan Git tersedia dan gunakan akun VPS dengan hak akses minimum yang diperlukan:
+## Menjalankan secara lokal
 
 ```bash
-git clone https://github.com/IrfanNopriansyah/AI_Agent_Folder_Test.git
-cd AI_Agent_Folder_Test
+python3 -m http.server 8000
 ```
 
-Buat tugas dengan menyalin [`tasks/templates/task.md`](tasks/templates/task.md) ke `tasks/inbox/`, lalu isi tujuan dan kriteria penerimaannya. Agent dapat memindahkan tugas ke `tasks/active/` saat mulai dan ke `tasks/done/` setelah selesai.
+Buka `http://localhost:8000` di browser.
 
-## Catatan operasional
+## GitHub Pages
+Workflow `.github/workflows/pages.yml` mem-deploy isi repository dari branch `main` ke GitHub Pages setiap kali ada push.
 
-- Jangan simpan API key, password, token, private key, atau rahasia lain di repository. Gunakan environment variable atau secret manager di VPS.
-- Tinjau perubahan agent sebelum menjalankan perintah yang mengubah sistem, menghapus data, atau mengakses layanan eksternal.
-- `logs/` dikecualikan dari Git. Folder `memory/` dan task disimpan di repository, jadi jangan masukkan data pribadi atau rahasia.
-- Perubahan di VPS dapat disinkronkan dengan `git pull`; commit hanya file yang memang ingin dibagikan dan disimpan dalam riwayat Git.
+## Verifikasi
+
+```bash
+python3 -m compileall -q .
+```
