@@ -34,7 +34,7 @@ jobs:
           for marker in ('id="total"', 'id="people"', 'id="calcBtn"', 'id="result"'):
               assert marker in split_bill, f'missing {marker}'
           solar = Path('apps/solar-system/index.html').read_text(encoding='utf-8')
-          for marker in ('id="space"', 'id="info"', 'id="legend"', "id: 'pluto'", 'THREE.WebGLRenderer'):
+          for marker in ('id="space"', 'id="info"', 'id="legend"', "{id:'pluto'", 'THREE.WebGLRenderer'):
               assert marker in solar, f'missing {marker}'
           assert 'apps/solar-system/' in html, 'solar system project missing from portfolio'
           print('Static site and task index validation passed')

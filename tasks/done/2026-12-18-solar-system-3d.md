@@ -22,15 +22,16 @@ Membangun visualisasi tata surya 3D realistis di browser, mencakup Matahari, 8 p
 - [x] Kontrol kamera: orbit, zoom, pan (OrbitControls).
 - [x] Animasi orbit & rotasi berjalan mulus; pause/resume via spasi.
 - [x] Tampilan responsif (mobile–desktop).
-- [ ] Aplikasi dapat dibuka langsung via GitHub Pages: `https://irfannopriansyah.github.io/AI_Agent_Folder_Test/apps/solar-system/`
-- [ ] Perubahan di-commit dan dipush ke GitHub.
+- [x] Aplikasi dapat dibuka langsung via GitHub Pages: `https://irfannopriansyah.github.io/AI_Agent_Folder_Test/apps/solar-system/`
+- [x] Perubahan di-commit dan dipush ke GitHub.
 - [x] Proyek muncul di halaman portofolio (Karya) dan board tugas otomatis.
 
 ## Risiko dan persetujuan
 Tidak ada risiko keamanan; push ke GitHub telah disetujui pengguna ("Tidak perlu izin dari ku untuk projek ini").
 
 ## Status
-Sedang dikerjakan
+Selesai
 
 ## Catatan hasil
-- Aplikasi selesai dan telah diuji secara lokal dengan browser; push dan verifikasi publik sedang dilakukan.
+- Aplikasi selesai, diuji secara lokal, dipush, dan terverifikasi di GitHub Pages.
+- CI diperbaiki agar pemeriksaan marker Pluto sesuai format data aplikasi.
