@@ -3,10 +3,10 @@
     {
       "title": "Tugas: Portofolio dan Papan Tugas GitHub Pages",
       "objective": "Mengubah landing page GitHub Pages dari kalkulator Split Bill menjadi website portofolio yang menampilkan karya dan board tugas dari repository.",
-      "status": "Aktif",
-      "progress": 5,
+      "status": "Selesai",
+      "progress": 7,
       "checks": 7,
-      "file": "tasks/active/2026-12-18-portfolio-dashboard.md"
+      "file": "tasks/done/2026-12-18-portfolio-dashboard.md"
     },
     {
       "title": "Tugas: Kalkulator Split Bill",
@@ -18,8 +18,8 @@
     }
   ],
   "summary": {
-    "active": 1,
-    "done": 1,
+    "active": 0,
+    "done": 2,
     "total": 2
   }
 }

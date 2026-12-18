@@ -20,14 +20,14 @@ Mengubah landing page GitHub Pages dari kalkulator Split Bill menjadi website po
 - [x] Tampilan responsif dan dapat diakses dengan keyboard.
 - [x] Split Bill tetap dapat dibuka dari daftar karya.
 - [x] CI memvalidasi generator data dan halaman utama.
-- [ ] Perubahan di-commit dan dipush ke GitHub.
-- [ ] Deployment Pages dan URL publik terverifikasi bila Pages sudah aktif.
+- [x] Perubahan di-commit dan dipush ke GitHub.
+- [x] Deployment Pages dan URL publik terverifikasi bila Pages sudah aktif.
 
 ## Risiko dan persetujuan
 Perubahan landing page, commit, dan push telah diminta pengguna.
 
 ## Status
-Sedang dikerjakan
+Selesai
 
 ## Catatan hasil
-Menunggu verifikasi dan deployment.
+Landing page sudah dipublish dan terverifikasi di `https://irfannopriansyah.github.io/AI_Agent_Folder_Test/`.
