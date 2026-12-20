@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kutipanku — Kutipan Motivasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-secondary: #12121a;
+            --fg: #f0f0f5;
+            --muted: #737383;
+            --accent: #c8ff00;
+            --accent-glow: rgba(200, 255, 0, 0.4);
+            --card: #1a1a24;
+            --border: #2a2a3a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-pattern {
+            background-image: 
+                radial-gradient(ellipse 80% 50% at 20% 20%, rgba(200, 255, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(200, 255, 0, 0.05) 0%, transparent 50%);
+        }
+
+        .glow-accent {
+            box-shadow: 0 0 30px var(--accent-glow), 0 0 60px rgba(200, 255, 0, 0.15);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--bg);
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-accent:active {
+            transform: translateY(0);
+        }
+
+        .quote-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .quote-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent, var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .quote-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .quote-card:hover::before {
+            opacity: 1;
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            font-weight: 600;
+            margin-bottom: 20px;
+            min-height: 4.8em;
+        }
+
+        .author {
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .category {
+            color: var(--accent);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 12px;
+            display: block;
+        }
+
+        .new-quote-btn {
+            margin-top: 32px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @media (max-width: 640px) {
+            .quote-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen p-4 md:p-8">
+
+    <div class="max-w-2xl mx-auto">
+        <header class="text-center mb-8 fade-in">
+            <h1 class="font-display text-4xl md:text-5xl font-bold tracking-tight mb-2">Kutipanku</h1>
+            <p class="text-[var(--muted)]">Kutipan motivasi harian untuk membantu kamu menghadapi hari</p>
+        </header>
+
+        <div class="quote-card rounded-lg fade-in" id="quoteCard" style="animation-delay: 0.1s;">
+            <div class="category" id="quoteCategory">Motivasi</div>
+            <p class="quote-text" id="quoteText">"Kutipan akan muncul di sini..."</p>
+            <p class="author" id="quoteAuthor">— Siapa Tahu</p>
+        </div>
+
+        <button class="btn-accent w-full mt-6 new-quote-btn" id="newQuoteBtn">
+            Kutip Lagi
+        </button>
+    </div>
+
+    <script>
+        const quotes = [
+            { text: "Hidup ini 10% apa yang terjadi pada kamu dan 90% cara kamu meresponsnya.", author: "Charles R. Swindoll", category: "Motivasi" },
+            { text: "Jangan menghabiskan waktu Anda dengan menebak korban. Teruslah maju.", author: "Unknown", category: "Kepahlawanan" },
+            { text: "Sukses bukanlah kunci kebahagiaan. Kebahagiaan adalah kunci kesuksesan. Jika kamu suka apa yang kamu lakukan, Anda akan sukses.", author: "Albert Schweitzer", category: "Sukses" },
+            { text: "Kesialan adalah kunci keberhasilan. Jika kamu sudah saatnya untuk berbuat sesuatu, lakukan itu dengan semua hatimu dan spirit.", author: "Unknown", category: "Kesialan" },
+            { text: "Jangan takut untuk pergi ke tempat baru. Ketika di masa depan menatapmu, lebih baik untuk memiliki kementan untuk menggapai impianmu.", author: "Unknown", category: "Petualang" },
+            { text: "Kamu akan pernah menemukan sesungguhnya dirimu ketika kamu mencoba untuk sesuatu yang sangat sulit untuk dilakukan.", author: "Unknown", category: "Diri" },
+        ];
+
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            return quotes[randomIndex];
+        }
+
+        function renderQuote(quote) {
+            const quoteCard = document.getElementById('quoteCard');
+            const quoteText = document.getElementById('quoteText');
+            const quoteAuthor = document.getElementById('quoteAuthor');
+            const quoteCategory = document.getElementById('quoteCategory');
+
+            quoteText.textContent = `"${quote.text}"`;
+            quoteAuthor.textContent = `— ${quote.author}`;
+            quoteCategory.textContent = quote.category;
+
+            // Trigger fade in animation
+            quoteCard.classList.remove('fade-in');
+            void quoteCard.offsetWidth; // Trigger reflow
+            quoteCard.classList.add('fade-in');
+        }
+
+        // Initialize with first quote
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstQuote = getRandomQuote();
+            renderQuote(firstQuote);
+        });
+
+        // New quote button
+        document.getElementById('newQuoteBtn').addEventListener('click', () => {
+            const newQuote = getRandomQuote();
+            renderQuote(newQuote);
+        });
+    </script>
+</body>
+</html>
